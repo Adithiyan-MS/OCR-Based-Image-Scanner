@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OCR Image Scanner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+  <div class="w-full max-w-xl bg-white rounded-2xl shadow-lg p-6">
+    <h1 class="text-2xl font-bold text-center text-green-700 mb-4">📷 OCR Image Scanner</h1>
+
+    <label class="block text-sm font-medium text-gray-700 mb-2">Upload Image:</label>
+    <input type="file" id="imageInput" accept="image/*" class="mb-4 w-full border rounded px-3 py-2" onchange="previewImage()">
+
+    <div id="imagePreviewContainer" class="mb-4 hidden">
+      <h2 class="text-sm font-medium text-gray-700 mb-2">Uploaded Image:</h2>
+      <img id="imagePreview" class="w-full max-h-80 object-contain rounded border" />
+    </div>
+
+    <label class="block text-sm font-medium text-gray-700 mb-2">Select Language(s):</label>
+    <select id="languageSelect" class="mb-4 w-full border rounded px-3 py-2">
+      <option value="eng">English</option>
+      <option value="tam">Tamil</option>
+      <option value="tam+eng">Tamil + English</option>
+    </select>
+
+    <button id="extractButton" onclick="performOCR()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">
+      Extract Text
+    </button>
+
+    <div id="outputContainer" class="mt-6 hidden">
+      <h2 class="text-lg font-semibold text-gray-700 mb-2">📝 Extracted Text:</h2>
+      <textarea id="outputText" rows="10" class="w-full p-3 border rounded resize-none"></textarea>
+      <button id="downloadBtn" onclick="downloadText()" class="mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" data-filename="ocr_output.txt">Download Text</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
